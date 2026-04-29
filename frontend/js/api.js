@@ -33,6 +33,13 @@ async function createTask(title, description) {
 
 async function updateTask(id, title, description, isCompleted) {
     const response = await fetch(`${API_URL}/${id}`, {
-        
-    })
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({title, description, isCompleted}),
+    });
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || "Не удалось обновить задачу");
+    }
+    return response.json();
 }
